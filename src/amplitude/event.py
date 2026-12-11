@@ -1090,12 +1090,13 @@ class Revenue:
         return self
 
     def is_valid(self):
-        """Check if a revenue instance has a valid float price and a positive integer quantity.
+        """Check if a revenue instance has a valid numeric price and a positive integer quantity.
 
         Returns:
             True if the revenue instance is valid, False otherwise
         """
-        return isinstance(self.price, float) & isinstance(self.quantity, int) and self.quantity > 0
+        return isinstance(self.price, (float, int)) and not isinstance(self.price, bool) and \
+            isinstance(self.quantity, int) and self.quantity > 0
 
     def to_revenue_event(self):
         """Create and return a RevenueEvent instance, set revenue information as event_properties.
