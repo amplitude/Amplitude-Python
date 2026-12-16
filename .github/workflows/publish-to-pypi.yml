@@ -23,6 +23,7 @@ jobs:
   build-n-publish:
     name: Build and publish to PyPI
     runs-on: ubuntu-latest
+    environment: pypi-release
     needs: [authorize]
     permissions:
       contents: write
