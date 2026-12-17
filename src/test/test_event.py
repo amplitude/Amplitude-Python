@@ -294,6 +294,12 @@ class AmplitudeEventTestCase(unittest.TestCase):
         revenue_obj.price = 30.65
         self.assertTrue(revenue_obj.is_valid())
 
+    def test_revenue_int_price_valid_revenue(self):
+        revenue_obj = Revenue(price=30, quantity=2, product_id="test_product_id")
+        self.assertTrue(revenue_obj.is_valid())
+        revenue_obj.price = True
+        self.assertFalse(revenue_obj.is_valid())
+
     def test_revenue_negative_or_zero_quantity_invalid_revenue(self):
         revenue_obj = Revenue(price=30.65, quantity=-2, product_id="test_product_id",
                               revenue_type="test_revenue_type")
