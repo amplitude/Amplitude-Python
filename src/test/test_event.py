@@ -1,4 +1,5 @@
 import enum
+import json
 import unittest
 from unittest.mock import MagicMock
 
@@ -86,6 +87,20 @@ class AmplitudeEventTestCase(unittest.TestCase):
         test_event = BaseEvent("test_event", callback=None)
         test_event.callback(200, "Test Message")
         callback_func.assert_not_called()
+
+    def test_nested_enum_values_in_event_body(self):
+        class Status(enum.Enum):
+            PAID = "paid"
+            PENDING = 0
+
+        for field in ("event_properties", "user_properties", "group_properties"):
+            with self.subTest(field=field):
+                properties = {"invoice": {"state": Status.PAID}, "items": [{"state": Status.PENDING}]}
+                event = BaseEvent("invoice_updated", user_id="test_user", **{field: properties})
+                expected = {"invoice": {"state": "paid"}, "items": [{"state": 0}]}
+                self.assertEqual(expected, json.loads(str(event))[field])
+                self.assertIs(properties["invoice"]["state"], Status.PAID)
+                self.assertIs(properties["items"][0]["state"], Status.PENDING)
 
     def test_base_event_get_event_body_success(self):
         class TestEnum(enum.Enum):
