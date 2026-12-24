@@ -1,3 +1,4 @@
+import enum
 import logging
 import time
 
@@ -18,7 +19,7 @@ def current_milliseconds() -> int:
 def truncate(obj):
     """Truncate an object: Cut string values that exceed the maximum length limit. Return empty dict if number of
         items exceed maximum properties key limit. Truncate operation applies to dict and str type, values of
-        dict and elements of list.
+        dict and elements of list. Convert enum properties to their values in the returned containers.
 
     Args:
          obj: The object to be truncated.
@@ -26,15 +27,15 @@ def truncate(obj):
     Returns:
         The truncated object
     """
+    if isinstance(obj, enum.Enum):
+        obj = obj.value
     if isinstance(obj, dict):
         if len(obj) > constants.MAX_PROPERTY_KEYS:
             logger.error(f"Too many properties. {constants.MAX_PROPERTY_KEYS} maximum.")
             return {}
-        for key, value in obj.items():
-            obj[key] = truncate(value)
+        return {key: truncate(value) for key, value in obj.items()}
     elif isinstance(obj, list):
-        for i, element in enumerate(obj):
-            obj[i] = truncate(element)
+        return [truncate(element) for element in obj]
     elif isinstance(obj, str):
         obj = obj[:constants.MAX_STRING_LENGTH]
     return obj
