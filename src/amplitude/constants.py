@@ -1,7 +1,7 @@
 from enum import Enum
 
 SDK_LIBRARY = "amplitude-python"
-SDK_VERSION = "1.3.0"
+SDK_VERSION = "1.3.0"  # x-release-please-version
 
 EU_ZONE = "EU"
 DEFAULT_ZONE = "US"
