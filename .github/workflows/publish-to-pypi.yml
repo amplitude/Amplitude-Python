@@ -14,7 +14,7 @@ jobs:
     # TODO: Uncomment this when we're ready to merge
     # if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: pypi-release
+    # environment: pypi-release
     steps:
       # Use a dedicated token so SDK pull request checks run on release PRs.
       - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
