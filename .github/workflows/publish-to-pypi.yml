@@ -11,7 +11,8 @@ concurrency:
 
 jobs:
   release-please:
-    if: github.ref == 'refs/heads/main'
+    # TODO: Uncomment this when we're ready to merge
+    # if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: pypi-release
     steps:
