@@ -1,6 +1,6 @@
 issuer: https://token.actions.githubusercontent.com
 audience: octo-sts.ops.amplitude.com
-subject: repo:amplitude@2291562/sdk-publisher@1463082312:environment:amplitude-pypi-release
+subject: repo:amplitude@2291562/sdk-publisher@1463082312:environment:amplitude-pypi-build
 claim_pattern:
   repository_visibility: '^private$'
   event_name: '^workflow_dispatch$'
